@@ -15,7 +15,7 @@ export default function CartPage() {
   const total = subtotal
 
   return (
-    <div className="w-full bg-white px-4 md:px-8 py-10">
+    <div className="deli-page w-full bg-white px-4 md:px-8 py-10">
       <div className="max-w-6xl mx-auto text-left">
         
         {/* Breadcrumbs */}
@@ -39,7 +39,7 @@ export default function CartPage() {
             </div>
             <Link 
               href="/collections"
-              className="bg-primary hover:bg-[#d89311] text-white text-xs font-bold py-2.5 px-6 rounded-full mt-2 transition uppercase tracking-wider"
+              className="bg-primary hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-6 rounded-full mt-2 transition uppercase tracking-wider"
             >
               Start Shopping
             </Link>
@@ -159,7 +159,7 @@ export default function CartPage() {
 
                 <button 
                   onClick={() => router.push('/checkout')}
-                  className="w-full bg-primary hover:bg-[#d89311] text-white text-xs font-bold py-3.5 text-center rounded-full transition shadow-md uppercase tracking-wider block cursor-pointer"
+                  className="w-full bg-primary hover:bg-blue-700 text-white text-xs font-bold py-3.5 text-center rounded-full transition shadow-md uppercase tracking-wider block cursor-pointer"
                 >
                   Proceed to Checkout
                 </button>

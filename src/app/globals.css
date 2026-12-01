@@ -12,6 +12,65 @@
 .home-navigation.is-scrolled .home-navigation-links { margin-left: clamp(44px, 5vw, 90px); }
 .home-scroll-progress { height: 2px; background: var(--fresh-green); transform-origin: left; margin-inline: 24px; }
 .home-navigation:not(.is-scrolled) .home-scroll-progress { opacity: 0; }
+
+/* Carry the homepage's FreshCo visual language through the storefront. */
+.interior-navigation-shell { height: 128px; flex-shrink: 0; background: #cceafa; }
+.interior-navigation:not(.is-scrolled) { background: #cceafaf2; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid #17213a12; }
+.deli-page { background: #f5faff; padding-bottom: 88px; }
+.deli-page > .site-container { max-width: 1440px; padding-inline: 4.6vw; }
+.deli-page h1, .deli-page-title { font-family: var(--font-inter), sans-serif; font-weight: 900; font-size: clamp(38px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.06em; color: #102349; text-wrap: balance; }
+.deli-page .text-xs { font-size: 15px; line-height: 1.65; }
+.deli-page .text-sm { font-size: 16px; line-height: 1.65; }
+.deli-page :is(input, select, textarea) { font-size: 16px; }
+.deli-page :is(button, a)[class*="rounded-full"] { min-height: 44px; }
+.deli-page-intro { padding-block: 12px 28px; }
+.deli-page-intro > p { max-width: 720px; margin-top: 22px; font-size: 19px; line-height: 1.65; }
+.deli-about { background: #cceafa; }
+.deli-about-hero { padding-block: 18px 0; }
+.deli-about-hero h1 { max-width: 850px; }
+.deli-about-hero .section-copy { font-size: 19px; line-height: 1.65; max-width: 680px; }
+.deli-about-art { justify-self: center; width: min(100%, 380px); }
+.deli-about-art img { width: 100%; height: auto; }
+.deli-store-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 1px solid #1023492b; margin-top: 52px; padding-top: 28px; }
+.deli-store-fact > p:first-child { color: #35614d; font-size: 12px; }
+.deli-store-fact > p:last-child { font-size: 22px; }
+.deli-reading-page > div { max-width: 1024px; }
+.deli-reading-panel { padding: clamp(24px, 5vw, 64px); background: white; border-radius: 28px; }
+.deli-reading-page :is(p, [id^="faq-answer-"]) { font-size: 18px; line-height: 1.8; }
+.deli-reading-page button[aria-expanded] { padding: 24px; font-size: 18px; gap: 20px; }
+.deli-reading-page button[aria-expanded] svg { flex-shrink: 0; color: #437859; }
+.deli-shop-intro { background: #cceafa; border-radius: 28px; }
+.deli-shop-intro::after { content: ''; position: absolute; right: 3%; top: 10%; width: 200px; aspect-ratio: 1; background: url('/images/home/food-motion-emblem.webp') center / contain no-repeat; pointer-events: none; }
+.deli-shop-intro > div { max-width: 75%; }
+.deli-collection-banner h1 { font-size: clamp(48px, 6vw, 84px); }
+.deli-collection-banner p { font-size: 18px; line-height: 1.6; }
+.deli-product-detail { background: white; border-radius: 28px; }
+.deli-product-detail h1 { font-size: clamp(36px, 3.7vw, 56px); }
+.deli-product-detail :is(button, label) { font-size: 16px; }
+.deli-story-card { overflow: hidden; border-bottom: 1px solid #10234926; padding-bottom: 28px; }
+.deli-story-card h3 { font-size: 26px; letter-spacing: -.04em; }
+.deli-story-card p { font-size: 17px; }
+.deli-story-card > a { border-radius: 22px; }
+@media (max-width: 1199px) {
+  .interior-navigation-shell { height: 90px; }
+  .deli-store-facts { gap: 24px; }
+}
+@media (max-width: 767px) {
+  .interior-navigation-shell { height: 80px; }
+  .deli-page { padding-bottom: 56px; }
+  .deli-page > .site-container { padding-inline: 20px; }
+  .deli-page h1 { font-size: 38px; }
+  .deli-about-art { max-width: 240px; }
+  .deli-store-facts { grid-template-columns: 1fr 1fr; gap: 24px 16px; margin-top: 32px; }
+  .deli-store-fact > p:last-child { font-size: 18px; }
+  .deli-shop-intro { padding: 28px; }
+  .deli-shop-intro > div { max-width: 100%; }
+  .deli-shop-intro::after { display: none; }
+  .deli-page-intro > p, .deli-reading-page :is(p, [id^="faq-answer-"]) { font-size: 17px; }
+  .deli-reading-page button[aria-expanded] { font-size: 16px; padding: 20px; }
+  .deli-page .deli-collection-banner h1 { font-size: 48px; }
+  .deli-story-card h3 { font-size: 24px; }
+}
 @media (max-width: 359px) {
   .home-navigation-logo-image, .home-navigation.is-scrolled .home-navigation-logo-image { width: 90px; }
   .home-navigation-actions .size-11 { width: 40px; height: 40px; }

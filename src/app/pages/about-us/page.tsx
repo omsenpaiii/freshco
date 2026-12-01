@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import {
   ChevronRight,
@@ -48,7 +49,7 @@ export default function AboutUsPage() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <main className="bg-[linear-gradient(180deg,var(--fresh-cloud)_0%,#fff_18%,#fff8ec_100%)] py-10 md:py-16">
+    <div className="deli-page deli-about py-10 md:py-16">
       <div className="site-container">
         <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <Link href="/" className="hover:text-primary">
@@ -61,12 +62,12 @@ export default function AboutUsPage() {
         <motion.section
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-white px-6 py-8 shadow-[0_30px_80px_-40px_rgba(41,101,241,0.42)] md:px-10 md:py-12"
+          className="deli-about-hero"
         >
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,var(--fresh-blue)_0%,var(--fresh-red)_65%,var(--fresh-amber)_100%)]" />
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
-              <span className="red-stamp">Your Northcote deli</span>
+
               <h1 className="section-title max-w-4xl">
                 FreshCo brings Melbourne deli warmth to everyday grocery shopping.
               </h1>
@@ -96,14 +97,16 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="deli-about-art"><Image src="/images/home/food-motion-emblem.webp" width={600} height={600} alt="" aria-hidden="true" sizes="(max-width: 1023px) 280px, 380px" /></div>
+          </div>
+          <div className="deli-store-facts">
               {localSignals.map((item, index) => (
                 <motion.div
                   key={item.label}
                   initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: reduceMotion ? 0 : 0.06 * index + 0.1 }}
-                  className="rounded-[1.6rem] border border-primary/10 bg-brand-cloud/80 p-5"
+                  className="deli-store-fact"
                 >
                   <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-primary/80">
                     {item.label}
@@ -113,7 +116,6 @@ export default function AboutUsPage() {
                   </p>
                 </motion.div>
               ))}
-            </div>
           </div>
         </motion.section>
 
@@ -143,7 +145,7 @@ export default function AboutUsPage() {
             initial={reduceMotion ? false : { opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="rounded-[2rem] border border-brand-red/10 bg-[linear-gradient(135deg,rgba(255,48,56,0.08),rgba(41,101,241,0.04))] p-6 md:p-8"
+            className="rounded-[2rem] bg-[#cceafa] p-6 md:p-8"
           >
             <div className="flex items-center gap-3 text-brand-red">
               <Users className="size-5" />
@@ -191,9 +193,8 @@ export default function AboutUsPage() {
               Find FreshCo inside Northcote Plaza.
             </h2>
             <p className="mt-3 text-sm leading-7 text-content-muted">
-              Drop in for deli favourites, everyday groceries and a quicker way to shop local.
-              The same Melbourne details you see across the site live here too, so the About
-              page feels useful as well as on-brand.
+              Drop in for deli favourites, everyday groceries and a friendly local welcome.
+              Find us at Unit GX04, Northcote Plaza.
             </p>
 
             <a
@@ -273,6 +274,6 @@ export default function AboutUsPage() {
           </motion.div>
         </section>
       </div>
-    </main>
+    </div>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion } from 'motion/react'
 import { Package, Plus, RefreshCw, Save, Search, Shapes, Trash2, Upload } from 'lucide-react'
@@ -137,6 +138,36 @@ function syncDefaultVariant(current: ProductFormState, field: 'price' | 'sku' | 
   }
 }
 
+// Preserve database IDs and any other existing fields when editing options.
+// The server remains responsible for validating and saving the complete list.
+function editVariants(current: ProductFormState, update: (variants: Array<Record<string, unknown>>) => Array<Record<string, unknown>>): ProductFormState {
+  try {
+    const parsed: unknown = JSON.parse(current.variants)
+    if (!Array.isArray(parsed) || parsed.length === 0 || parsed.some((item) => !item || typeof item !== 'object')) return current
+    const variants = update(parsed as Array<Record<string, unknown>>)
+    const defaultVariant = variants.find((variant) => variant.is_default) || variants[0]
+    return {
+      ...current,
+      variants: JSON.stringify(variants, null, 2),
+      price: String(defaultVariant.price ?? ''),
+      sku: String(defaultVariant.sku ?? ''),
+      inventory_quantity: String(defaultVariant.inventory_quantity ?? ''),
+    }
+  } catch {
+    return current
+  }
+}
+
+function readVariants(value: string): Array<Record<string, unknown>> | null {
+  try {
+    const parsed: unknown = JSON.parse(value)
+    return Array.isArray(parsed) && parsed.length > 0 && parsed.every((item) => item && typeof item === 'object')
+      ? parsed as Array<Record<string, unknown>> : null
+  } catch {
+    return null
+  }
+}
+
 async function uploadAsset(file: File, folder: 'products' | 'categories') {
   const body = new FormData()
   body.append('file', file)
@@ -178,6 +209,7 @@ export default function AdminPanel({
   const [error, setError] = useState<string>('')
   const [busy, setBusy] = useState(false)
   const [uploadingField, setUploadingField] = useState<'category' | 'product' | null>(null)
+  const editableVariants = useMemo(() => readVariants(productForm.variants), [productForm.variants])
 
   const filteredCategories = useMemo(() => {
     const query = categorySearch.trim().toLowerCase()
@@ -394,10 +426,11 @@ export default function AdminPanel({
           <div className="mt-4 grid gap-5 text-sm leading-7 text-content-muted md:grid-cols-2">
             <div><h3 className="font-bold text-brand-ink">Products, prices & availability</h3><p>Search a product and choose Edit. Update its name, description, category, brand, product types, default price, stock and photos, then Save. Leave price at 0 to display “Price pending”; it cannot be purchased until a price and stock are set.</p></div>
             <div><h3 className="font-bold text-brand-ink">Activate or hide an item</h3><p>Draft items are dormant and hidden from shoppers. To make an item visible, choose Published and confirm its image is relevant. To hide it, choose Draft. Retire removes it from sale while keeping its record and existing orders.</p></div>
-            <div><h3 className="font-bold text-brand-ink">Variants & collections</h3><p>The default price, SKU and stock fields update the default variant automatically. For additional pack sizes or weights, edit their entries in Variants. Use Categories to update collection names, descriptions and artwork; only empty categories can be deleted.</p></div>
+            <div><h3 className="font-bold text-brand-ink">Variants & collections</h3><p>The default price, SKU and stock fields update the default option automatically. Add other pack sizes or weights in Product options; each needs its own SKU, price and stock. Use Categories to update collection names, descriptions and artwork; only empty categories can be deleted.</p></div>
             <div><h3 className="font-bold text-brand-ink">Image permissions</h3><p>Use your own, licensed or supplier-authorised images and record the source and permission notes below. A relevant image or a Google result is not copyright clearance. This panel manages the catalogue; it does not manage Stripe payments or refunds.</p></div>
           </div>
           <p className="mt-5 border-t border-border pt-4 text-sm font-semibold text-brand-ink">{products.filter((product) => product.status === 'draft').length} dormant items · {products.filter((product) => product.status === 'published' && product.price <= 0).length} published items awaiting a price</p>
+          <p className="mt-4 text-sm text-content-muted">See the latest checkout attempts and collection contacts in <Link href="/admin/orders" className="font-bold text-primary underline">Orders &amp; customer contacts</Link>. Confirm payment before preparing an order. Refunds are managed in Stripe.</p>
         </section>
 
         <div className="mt-6 flex min-h-8 items-center gap-3 text-sm">
@@ -599,11 +632,46 @@ export default function AdminPanel({
 
                   <label className="block text-xs font-bold text-brand-ink">Draft reason<Input value={productForm.draft_reason} onChange={(event) => setProductForm((current) => ({ ...current, draft_reason: event.target.value }))} className="mt-2 h-11" /></label>
 
-                  <label className="block text-xs font-bold text-brand-ink">
-                    Variants (JSON)
-                    <textarea value={productForm.variants} onChange={(event) => setProductForm((current) => ({ ...current, variants: event.target.value }))} rows={10} className="mt-2 w-full rounded-2xl border border-input bg-white px-4 py-3 font-mono text-xs outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
-                    <span className="mt-1 block text-[10px] font-medium text-muted-foreground">Each row needs title, sku, weight_grams, price, inventory_quantity and is_default.</span>
-                  </label>
+                  <section aria-labelledby="product-options-title" className="space-y-4 rounded-2xl border border-border bg-brand-cloud/40 p-4 sm:p-5">
+                    <div>
+                      <h3 id="product-options-title" className="font-bold text-brand-ink">Product options</h3>
+                      <p className="mt-1 text-sm text-content-muted">Add a separate option for each size or weight. Each needs a unique SKU, price and stock. A price of 0 means Price pending.</p>
+                    </div>
+                    {editableVariants ? editableVariants.map((variant, index) => (
+                      <fieldset key={String(variant.id || `new-${index}`)} className="space-y-4 rounded-xl border border-border bg-white p-4">
+                        <legend className="px-2 text-sm font-bold text-brand-ink">Option {index + 1}{variant.is_default ? ' · Default' : ''}</legend>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          {([
+                            ['title', 'Option name', 'text'],
+                            ['sku', 'SKU', 'text'],
+                            ['weight_grams', 'Weight in grams (optional)', 'number'],
+                            ['price', 'Price (AUD)', 'number'],
+                            ['inventory_quantity', 'Stock', 'number'],
+                          ] as const).map(([field, label, type]) => (
+                            <label key={field} className="text-xs font-bold text-brand-ink">{label}
+                              <Input type={type} min={type === 'number' ? '0' : undefined} step={field === 'price' ? '0.01' : type === 'number' ? '1' : undefined} required={field !== 'weight_grams'} value={String(variant[field] ?? '')} onChange={(event) => {
+                                const value = event.target.value
+                                setProductForm((current) => editVariants(current, (items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, [field]: value } : item)))
+                              }} className="mt-2 h-11" />
+                            </label>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-ink">
+                            <input type="radio" name="default-variant" checked={Boolean(variant.is_default) || (editableVariants.length === 1)} onChange={() => setProductForm((current) => editVariants(current, (items) => items.map((item, itemIndex) => ({ ...item, is_default: itemIndex === index }))))} /> Default option
+                          </label>
+                          {editableVariants.length > 1 && <button type="button" className="min-h-11 text-sm font-bold text-brand-red hover:underline" onClick={() => setProductForm((current) => editVariants(current, (items) => {
+                            const remaining = items.filter((_, itemIndex) => itemIndex !== index)
+                            return remaining.some((item) => item.is_default) ? remaining : remaining.map((item, itemIndex) => ({ ...item, is_default: itemIndex === 0 }))
+                          }))}>Remove option</button>}
+                        </div>
+                      </fieldset>
+                    )) : <div role="alert" className="text-sm text-brand-red">Options could not be displayed. Preserve or repair the existing data below before saving.
+                      <textarea aria-label="Existing options data" value={productForm.variants} onChange={(event) => setProductForm((current) => ({ ...current, variants: event.target.value }))} rows={8} className="mt-2 w-full rounded-xl border border-input bg-white p-3 font-mono text-xs" />
+                    </div>}
+                    <button type="button" disabled={!editableVariants} onClick={() => setProductForm((current) => editVariants(current, (items) => [...items, { title: '', sku: '', weight_grams: null, price: 0, inventory_quantity: 0, is_default: false }]))} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary px-5 text-sm font-bold text-primary hover:bg-primary hover:text-white disabled:opacity-50"><Plus className="size-4" /> Add another option</button>
+                    <p className="text-xs text-content-muted">Removing an existing option sets its stock to zero after saving. It may still appear as out of stock; past orders are retained.</p>
+                  </section>
 
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="text-xs font-bold text-brand-ink">

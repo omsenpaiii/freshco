@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const filteredRelated = relatedProducts.filter(p => p.id !== product.id).slice(0, 4)
 
   return (
-    <div className="min-h-screen bg-brand-cloud py-10 md:py-14">
+    <div className="deli-page min-h-screen py-10 md:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
         '@context': 'https://schema.org', '@type': 'Product', name: product.name,
         description: plainDescription(product.description), image: product.images, sku: product.sku,
@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ...(product.variants.some(variant => variant.price > 0) ? { offers: product.variants.filter(variant => variant.price > 0).map(variant => ({ '@type': 'Offer', name: variant.title, sku: variant.sku, price: variant.price.toFixed(2), priceCurrency: 'AUD', url: `${SITE_URL}/products/${product.slug}`, availability: `https://schema.org/${variant.inventory_quantity > 0 ? 'InStock' : 'OutOfStock'}`, seller: { '@id': `${SITE_URL}/#store` } })) } : {}),
       }) }} />
       <div className="site-container">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-content-muted mb-8 font-medium">
           <Link href="/" className="hover:text-primary transition">Home</Link>
@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {filteredRelated.map((prod) => (
-                <ProductCard 
+                <ProductCard
                   key={prod.id}
                   id={prod.id}
                   name={prod.name}
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           </section>
         )}
-        
+
       </div>
     </div>
   )

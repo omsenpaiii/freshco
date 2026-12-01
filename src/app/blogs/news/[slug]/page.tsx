@@ -29,10 +29,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   if (!post) {
     return (
-      <div className="w-full bg-white px-4 py-20 text-center space-y-4">
+      <div className="deli-page w-full bg-white px-4 py-20 text-center space-y-4">
         <h2 className="text-2xl font-extrabold text-content-strong">Article Not Found</h2>
         <p className="text-xs text-content-muted">The news article you are looking for does not exist or has been removed.</p>
-        <Link href="/blogs/news" className="bg-primary hover:bg-[#d89311] text-white text-xs font-bold px-6 py-3 rounded-full inline-block transition uppercase tracking-wider">
+        <Link href="/blogs/news" className="bg-primary hover:bg-blue-700 text-white text-xs font-bold px-6 py-3 rounded-full inline-block transition uppercase tracking-wider">
           Return to Blogs
         </Link>
       </div>

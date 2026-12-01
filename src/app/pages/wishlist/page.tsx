@@ -56,7 +56,7 @@ export default function WishlistPage() {
   }, [wishlist])
 
   return (
-    <div className="w-full bg-white px-4 md:px-8 py-10">
+    <div className="deli-page w-full bg-white px-4 md:px-8 py-10">
       <div className="max-w-6xl mx-auto text-left">
         
         {/* Breadcrumbs */}
@@ -82,7 +82,7 @@ export default function WishlistPage() {
             </div>
             <Link 
               href="/collections"
-              className="bg-primary hover:bg-[#d89311] text-white text-xs font-bold py-2.5 px-6 rounded-full mt-2 transition uppercase tracking-wider"
+              className="bg-primary hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-6 rounded-full mt-2 transition uppercase tracking-wider"
             >
               Discover Products
             </Link>

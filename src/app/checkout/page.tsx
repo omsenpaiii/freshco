@@ -43,16 +43,16 @@ export default function CheckoutPage() {
 
   if (cart.length === 0) {
     return (
-      <div className="w-full bg-white py-20 text-center space-y-4">
+      <div className="deli-page w-full bg-white py-20 text-center space-y-4">
         <h1 className="text-xl font-bold text-content-strong">Your cart is empty</h1>
         <p className="text-xs text-content-muted">Add products to your cart before checking out.</p>
-        <Link href="/collections" className="inline-block rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#d89311]">Shop now</Link>
+        <Link href="/collections" className="inline-block rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-700">Shop now</Link>
       </div>
     )
   }
 
   return (
-    <div className="w-full bg-[#f8f9fa] px-4 py-12 md:px-8">
+    <div className="deli-page w-full bg-[#f8f9fa] px-4 py-12 md:px-8">
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-3 text-3xl font-extrabold text-content-strong">Click & Collect checkout</h1>
         <p className="mb-8 border-b border-border-theme pb-5 text-base leading-7 text-content-muted">Order online and collect from FreshCo Deli at Northcote Plaza. Delivery is not available.</p>
@@ -107,7 +107,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex items-center justify-between border-t border-border-theme pt-4 font-bold text-content-strong"><span className="text-sm">Total</span><span className="text-lg text-primary">{formatAUD(total)}</span></div>
               {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-xs font-semibold text-red-700">{error}</p>}
-              <button type="submit" disabled={isSubmitting} className="block w-full cursor-pointer rounded-full bg-primary py-3.5 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-[#d89311] disabled:cursor-wait disabled:bg-gray-300">{isSubmitting ? 'Opening secure checkout…' : `Continue to payment · ${formatAUD(total)}`}</button>
+              <button type="submit" disabled={isSubmitting} className="block w-full cursor-pointer rounded-full bg-primary py-3.5 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-blue-700 disabled:cursor-wait disabled:bg-gray-300">{isSubmitting ? 'Opening secure checkout…' : `Continue to payment · ${formatAUD(total)}`}</button>
               <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-content-muted"><ShieldCheck size={13} className="text-green-600" /> Server-verified prices · Stripe-hosted payment</div>
             </div>
           </aside>

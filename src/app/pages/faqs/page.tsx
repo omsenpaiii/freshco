@@ -43,9 +43,9 @@ export default function FaqsPage() {
   }
 
   return (
-    <div className="w-full bg-white px-4 md:px-8 py-10">
+    <div className="deli-page deli-reading-page w-full px-4 md:px-8 py-10">
       <div className="max-w-4xl mx-auto text-left">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-content-muted mb-6 font-medium">
           <Link href="/" className="hover:text-primary transition">Home</Link>
@@ -53,8 +53,8 @@ export default function FaqsPage() {
           <span className="text-content-strong font-semibold">FAQs & Help</span>
         </div>
 
-        <div className="border-b border-border-theme pb-4 mb-8">
-          <h1 className="text-xl md:text-2xl font-extrabold text-content-strong">Frequently Asked Questions</h1>
+        <div className="deli-page-intro pb-8 mb-8">
+          <h1 className="deli-page-title">Frequently Asked Questions</h1>
           <p className="text-xs text-content-muted mt-1">Get quick answers about our cheese, frozen filo, pasta and ordering experience.</p>
         </div>
 
@@ -63,11 +63,11 @@ export default function FaqsPage() {
           {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
-              <div 
+              <div
                 key={idx}
                 className="border border-border-theme rounded-2xl overflow-hidden shadow-2xs bg-white transition duration-300"
               >
-                <button 
+                <button
                   onClick={() => toggleFaq(idx)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
@@ -77,8 +77,8 @@ export default function FaqsPage() {
                     <HelpCircle size={16} className="text-primary flex-shrink-0" />
                     {item.q}
                   </span>
-                  <ChevronDown 
-                    size={16} 
+                  <ChevronDown
+                    size={16}
                     className={`transition-transform duration-300 ${isOpen ? 'rotate-180 text-primary' : 'text-content-muted'}`}
                   />
                 </button>
@@ -98,7 +98,7 @@ export default function FaqsPage() {
           <p className="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed">
             The FreshCo Deli team can help with product, availability and collection questions.
           </p>
-          <Link 
+          <Link
             href="/pages/contact-us"
             className="bg-primary hover:bg-[#d89311] text-white text-xs font-bold px-6 py-2.5 rounded-full inline-block transition uppercase tracking-wider shadow-2xs hover:shadow-sm"
           >

@@ -139,7 +139,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="w-full bg-[#f8f9fa] px-4 py-16">
+    <div className="deli-page w-full bg-[#f8f9fa] px-4 py-16">
       <div className="max-w-md mx-auto bg-white rounded-2xl border border-border-theme p-8 shadow-md text-left space-y-6">
         
         {/* Header */}
@@ -265,7 +265,7 @@ export default function RegisterPage() {
           <button 
             type="submit" 
             disabled={loading}
-            className="w-full bg-primary hover:bg-[#d89311] disabled:bg-gray-300 text-white font-bold text-xs py-3.5 rounded-full transition shadow-sm hover:shadow-md uppercase tracking-wider cursor-pointer"
+            className="w-full bg-primary hover:bg-blue-700 disabled:bg-gray-300 text-white font-bold text-xs py-3.5 rounded-full transition shadow-sm hover:shadow-md uppercase tracking-wider cursor-pointer"
           >
             {loading ? 'Creating Account...' : 'Register'}
           </button>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import { useStore } from '@/context/store-context'
-import { 
+import {
   Heart, ShoppingBag, Plus, Minus, Star, MapPin, Check, RefreshCw
 } from 'lucide-react'
 import { COLLECTION, formatAUD, STORE } from '@/lib/store'
@@ -81,13 +81,13 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   }
 
   return (
-    <div className="grid grid-cols-1 gap-10 rounded-3xl border border-border bg-white p-5 text-left shadow-[0_28px_80px_-55px_rgba(23,33,58,.6)] md:grid-cols-2 md:p-9">
-      
+    <div className="deli-product-detail grid grid-cols-1 gap-10 p-5 text-left md:grid-cols-2 md:p-9">
+
       {/* 1. Left Gallery Column */}
       <div className="space-y-4">
         {/* Main Image Spotlight */}
         <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-brand-cloud ring-1 ring-border">
-          <Image 
+          <Image
             src={activeImage}
             alt={product.name}
             fill
@@ -111,7 +111,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   activeImage === img ? 'border-primary ring-2 ring-primary/20' : 'border-border-theme hover:border-primary'
                 }`}
               >
-                <Image 
+                <Image
                   src={img}
                   alt={`${product.name} Thumbnail ${idx + 1}`}
                   fill
@@ -133,7 +133,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           <h1 className="text-4xl font-bold leading-[1.05] text-brand-ink md:text-5xl">
             {product.name}
           </h1>
-          
+
         </div>
 
         {/* Price Tag */}
@@ -185,20 +185,20 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
         <div className="space-y-4">
           <div className="flex items-center gap-4 flex-wrap">
             {!pricePending && <div className="flex items-center border border-border-theme rounded-full bg-gray-50 p-1">
-              <button 
+              <button
                 onClick={() => handleQuantityChange(quantity - 1)}
                 aria-label="Decrease quantity"
                 className="flex size-10 items-center justify-center rounded-full text-content-strong shadow-2xs transition hover:bg-white hover:text-primary"
               >
                 <Minus size={13} />
               </button>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 value={quantity}
                 onChange={(e) => handleQuantityChange(parseInt(e.target.value) || 1)}
                 className="w-12 bg-transparent text-center text-sm font-bold text-content-strong focus:outline-none"
               />
-              <button 
+              <button
                 onClick={() => handleQuantityChange(quantity + 1)}
                 aria-label="Increase quantity"
                 className="flex size-10 items-center justify-center rounded-full text-content-strong shadow-2xs transition hover:bg-white hover:text-primary"
@@ -220,8 +220,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
               aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
               aria-pressed={isWishlisted}
               className={`flex size-12 items-center justify-center rounded-full border transition ${
-                isWishlisted 
-                  ? 'bg-red-500 border-red-500 text-white hover:bg-red-600' 
+                isWishlisted
+                  ? 'bg-red-500 border-red-500 text-white hover:bg-red-600'
                   : 'border-border-theme hover:border-primary text-content-strong hover:text-primary'
               }`}
             >
@@ -245,7 +245,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
       <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-white md:col-span-2">
         {/* Tab Headers */}
         <div className="flex overflow-x-auto border-b border-border-theme bg-[#f8f9fa] text-xs font-bold uppercase tracking-wider">
-          <button 
+          <button
             onClick={() => setActiveTab('description')}
             role="tab"
             aria-selected={activeTab === 'description'}
@@ -255,7 +255,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           >
             Description
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('reviews')}
             role="tab"
             aria-selected={activeTab === 'reviews'}
@@ -265,7 +265,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           >
             Reviews ({reviews.length})
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('shipping')}
             role="tab"
             aria-selected={activeTab === 'shipping'}
@@ -279,10 +279,10 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
         {/* Tab Content Panels */}
         <div className="p-6 md:p-8 text-xs leading-relaxed text-gray-500">
-          
+
           {/* Tab: Description */}
           {activeTab === 'description' && (
-            <div 
+            <div
               className="space-y-4"
               dangerouslySetInnerHTML={{ __html: product.description }}
             />
@@ -314,7 +314,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                     <span className="text-xs text-content-muted ml-2">Based on {reviews.length} reviews</span>
                   </div>
                 </div>
-                
+
                 <div className="text-center font-bold">
                   {reviewSubmitted && (
                     <div className="text-green-600 bg-green-50 border border-green-100 px-4 py-2 rounded-xl text-xs mb-3 animate-pulse">
@@ -330,9 +330,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="block text-[10px] uppercase font-bold text-content-muted">Display Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="e.g. John Smith" 
+                    <input
+                      type="text"
+                      placeholder="e.g. John Smith"
                       value={newReview.name}
                       onChange={(e) => setNewReview(prev => ({ ...prev, name: e.target.value }))}
                       required
@@ -341,9 +341,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   </div>
                   <div className="space-y-1">
                     <label className="block text-[10px] uppercase font-bold text-content-muted">Review Title</label>
-                    <input 
-                      type="text" 
-                      placeholder="e.g. Excellent service" 
+                    <input
+                      type="text"
+                      placeholder="e.g. Excellent service"
                       value={newReview.title}
                       onChange={(e) => setNewReview(prev => ({ ...prev, title: e.target.value }))}
                       className="w-full bg-white border border-border-theme rounded-lg py-2 px-4 focus:outline-none focus:border-primary text-content-strong"
@@ -369,8 +369,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
                 <div className="space-y-1">
                   <label className="block text-[10px] uppercase font-bold text-content-muted">Review Content</label>
-                  <textarea 
-                    placeholder="Tell us what you liked or disliked about this product..." 
+                  <textarea
+                    placeholder="Tell us what you liked or disliked about this product..."
                     rows={4}
                     value={newReview.comment}
                     onChange={(e) => setNewReview(prev => ({ ...prev, comment: e.target.value }))}
@@ -379,8 +379,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   />
                 </div>
 
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   className="bg-primary hover:bg-[#d89311] text-white font-bold text-[10px] px-6 py-2.5 rounded-full uppercase tracking-wider cursor-pointer transition shadow-xs hover:shadow-md"
                 >
                   Submit Review

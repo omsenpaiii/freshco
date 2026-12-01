@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { ArrowRight, Menu, Search, ShoppingBag, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -36,13 +36,15 @@ const mobileLinks = [
 ] as const
 
 interface HomeNavigationProps {
+  interior?: boolean
   initialProducts: Array<{ id: number; name: string; slug: string; price: number; images: string[] }>
 }
 
 const iconButtonClassName = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-brand-green transition-colors hover:bg-brand-green/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green'
 
-export default function HomeNavigation({ initialProducts }: HomeNavigationProps) {
+export default function HomeNavigation({ initialProducts, interior = false }: HomeNavigationProps) {
   const router = useRouter()
+  const pathname = usePathname()
   const { cart, setCartOpen, user, setUser } = useStore()
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -90,7 +92,7 @@ export default function HomeNavigation({ initialProducts }: HomeNavigationProps)
   }
 
   return (
-    <header className={`home-navigation ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`home-navigation ${interior ? 'interior-navigation' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="home-navigation-inner">
         <Link
           href="/"
@@ -117,7 +119,8 @@ export default function HomeNavigation({ initialProducts }: HomeNavigationProps)
             <Link
               key={href}
               href={href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap text-[20px] font-extrabold text-brand-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ink"
+              aria-current={pathname === href || (href === '/collections' && (pathname.startsWith('/collections/') || pathname.startsWith('/products/'))) ? 'page' : undefined}
+              className="inline-flex min-h-11 items-center whitespace-nowrap text-[20px] font-extrabold text-brand-ink transition-colors hover:text-primary aria-[current=page]:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ink"
             >
               {label}
             </Link>

@@ -25,7 +25,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
 
   const paid = session.payment_status === 'paid'
   return (
-    <div className="w-full bg-[#f8f9fa] px-4 py-20">
+    <div className="deli-page w-full bg-[#f8f9fa] px-4 py-20">
       <ClearPaidCart paid={paid} />
       <div className="mx-auto max-w-md space-y-6 rounded-2xl border border-border-theme bg-white p-8 text-center shadow-lg">
         <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${paid ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
@@ -48,7 +48,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
           <p>Please contact the deli to confirm collection arrangements before travelling. Delivery is not available.</p>
           <a href={STORE.phoneHref} className="inline-block font-bold text-primary underline underline-offset-4">{STORE.phone}</a>
         </div>
-        <Link href="/" className="block w-full rounded-full bg-primary py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#d89311]">Continue shopping</Link>
+        <Link href="/" className="block w-full rounded-full bg-primary py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-700">Continue shopping</Link>
       </div>
     </div>
   )

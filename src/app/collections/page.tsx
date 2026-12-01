@@ -26,7 +26,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
 
   // Fetch data
   const categories = await getCategories()
-  
+
   // Fetch filtered products
   const products = await getProducts({
     sortBy: sortBy,
@@ -34,9 +34,9 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
   })
 
   return (
-    <div className="min-h-screen bg-brand-cloud py-10 md:py-14">
+    <div className="deli-page min-h-screen py-10 md:py-14">
       <div className="site-container">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-content-muted mb-6 font-medium">
           <Link href="/" className="hover:text-primary transition">Home</Link>
@@ -45,12 +45,12 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
         </div>
 
         {/* Collection banner spotlight */}
-        <div className="relative mb-10 flex min-h-[220px] w-full items-center overflow-hidden rounded-3xl bg-brand-ink p-8 text-left shadow-2xl md:p-12">
-          <div className="absolute -right-12 -top-24 size-64 rounded-full bg-primary/45 blur-3xl" />
+        <div className="deli-shop-intro relative mb-10 flex min-h-[240px] w-full items-center overflow-hidden p-8 text-left md:p-12">
+
           <div className="relative max-w-2xl">
-            <span className="red-stamp">The whole market</span>
-            <h1 className="mt-4 text-4xl font-bold text-white md:text-6xl">Good food starts here.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/65 md:text-base">
+
+            <h1 className="deli-page-title">Good food starts here.</h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-content-muted">
               Explore Greek cheeses, deli antipasti, frozen filo favourites and pantry staples. Order online for Click &amp; Collect at Northcote Plaza.
             </p>
           </div>
@@ -58,17 +58,17 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
 
         {/* Two-Column Shop Layout */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          
+
           {/* Left Sidebar (Filters & Categories) */}
           <div className="space-y-8 md:col-span-1">
-            <div className="sticky top-44 space-y-6 rounded-3xl border border-border bg-white p-6 text-left shadow-[0_20px_60px_-45px_rgba(23,33,58,.5)]">
+            <div className="sticky top-28 space-y-6 rounded-3xl border border-border bg-white p-6 text-left shadow-[0_20px_60px_-45px_rgba(23,33,58,.5)]">
               <div className="flex items-center gap-2 text-content-strong font-bold text-sm border-b border-border-theme pb-3 uppercase tracking-wider">
                 <Filter size={16} /> Shop Collections
               </div>
               <ul className="flex flex-col gap-2.5 text-xs font-semibold text-content-strong">
                 {categories.map((cat) => (
                   <li key={cat.id}>
-                    <Link 
+                    <Link
                       href={`/collections/${cat.slug}`}
                       className="hover:text-primary transition flex items-center justify-between text-content-strong"
                     >
@@ -85,7 +85,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
 
           {/* Main Products Grid */}
           <div className="md:col-span-3 space-y-6">
-            
+
             {/* Header Control Row */}
             <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-white p-4 text-xs font-semibold text-brand-ink shadow-sm sm:flex-row">
               <div>
@@ -100,7 +100,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
               <div className="h-64 flex flex-col items-center justify-center text-center gap-3 text-body border border-dashed border-border-theme rounded-2xl bg-gray-50">
                 <h3 className="font-bold text-content-strong text-base">No Products Found</h3>
                 <p className="text-xs text-content-muted">We couldn’t find any products matching your selection.</p>
-                <Link 
+                <Link
                   href="/collections"
                   className="bg-primary hover:bg-[#d89311] text-white text-xs font-bold py-2.5 px-6 rounded-full mt-2 transition"
                 >
@@ -110,7 +110,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
             ) : (
               <SectionReveal className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
                 {products.map((prod) => (
-                  <ProductCard 
+                  <ProductCard
                     key={prod.id}
                     id={prod.id}
                     name={prod.name}

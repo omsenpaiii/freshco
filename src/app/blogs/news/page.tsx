@@ -14,9 +14,9 @@ export default async function BlogIndexPage() {
   const posts = await getBlogPosts()
 
   return (
-    <div className="w-full bg-white px-4 md:px-8 py-10">
+    <div className="deli-page w-full px-4 md:px-8 py-10">
       <div className="max-w-6xl mx-auto">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-content-muted mb-6 font-medium">
           <Link href="/" className="hover:text-primary transition">Home</Link>
@@ -24,16 +24,16 @@ export default async function BlogIndexPage() {
           <span className="text-content-strong font-semibold">Blogs & News</span>
         </div>
 
-        <div className="border-b border-border-theme pb-4 mb-10 text-left">
-          <h1 className="text-xl md:text-2xl font-extrabold text-content-strong">News & Articles</h1>
+        <div className="deli-page-intro pb-6 mb-10 text-left">
+          <h1 className="deli-page-title">News & Articles</h1>
           <p className="text-xs text-content-muted mt-1">Serving ideas and product guides for our Greek cheese, filo pie and pasta collections.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
           {posts.map((post) => (
-            <article key={post.id} className="flex flex-col gap-4 border border-border-theme p-4 rounded-2xl shadow-2xs hover:shadow-md transition bg-white">
+            <article key={post.id} className="deli-story-card flex flex-col gap-4">
               <Link href={`/blogs/news/${post.slug}`} className="relative aspect-video rounded-xl overflow-hidden bg-gray-50 border border-gray-100 block">
-                <Image 
+                <Image
                   src={post.image_url || '/blogs/freshco-greek-cheese.jpg'}
                   alt={post.title}
                   fill
@@ -57,7 +57,7 @@ export default async function BlogIndexPage() {
                 </div>
 
                 <div className="pt-3 border-t border-gray-50">
-                  <Link 
+                  <Link
                     href={`/blogs/news/${post.slug}`}
                     className="text-xs font-bold text-primary hover:underline"
                   >

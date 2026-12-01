@@ -79,9 +79,9 @@ export default async function DynamicPolicyPage({ params }: DynamicPolicyPagePro
   }
 
   return (
-    <div className="w-full bg-white px-4 md:px-8 py-10">
+    <div className="deli-page deli-reading-page w-full px-4 md:px-8 py-10">
       <div className="max-w-3xl mx-auto text-left">
-        
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-content-muted mb-6 font-medium">
           <Link href="/" className="hover:text-primary transition">Home</Link>
@@ -90,8 +90,8 @@ export default async function DynamicPolicyPage({ params }: DynamicPolicyPagePro
         </div>
 
         {/* Content Panel */}
-        <div className="border border-border-theme rounded-2xl p-6 md:p-10 shadow-2xs space-y-6">
-          <h1 className="text-xl md:text-2xl font-extrabold text-content-strong border-b border-gray-100 pb-4 mb-4">
+        <div className="deli-reading-panel space-y-6">
+          <h1 className="deli-page-title border-b border-border pb-6 mb-6">
             {page.title}
           </h1>
 
